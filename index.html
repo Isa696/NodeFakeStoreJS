@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isaias Romero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="container">
+
+    <h1>Pre Entrega - Backend con NodeJS</h1>
+
+    <p class="subtitle">
+      Proyecto de gestión de productos utilizando FakeStore API y Node.js
+    </p>
+
+    <div class="badge">Node.js + FakeStore API + Fetch</div>
+
+    <h2>📌 Requerimiento #1 - Configuración Inicial</h2>
+
+    <div class="card">
+      <ul>
+        <li>Proyecto inicializado con <strong>npm init -y</strong></li>
+        <li>Configuración de <strong>ESModules</strong> con <code>"type": "module"</code></li>
+        <li>Archivo principal: <strong>index.js</strong></li>
+        <li>Script configurado con <strong>npm run start</strong></li>
+      </ul>
+    </div>
+
+    <h2>📦 Requerimiento #2 - Gestión de Productos</h2>
+
+    <div class="card">
+      <h3>Consultar todos los productos</h3>
+
+      <code>
+npm run start GET products
+      </code>
+    </div>
+
+    <div class="card">
+      <h3>Consultar un producto específico</h3>
+
+      <code>
+npm run start GET products/15
+      </code>
+    </div>
+
+    <div class="card">
+      <h3>Crear un nuevo producto</h3>
+
+      <code>
+npm run start POST products "T-Shirt-Rex" 300 remeras
+      </code>
+    </div>
+
+    <div class="card">
+      <h3>Eliminar un producto</h3>
+
+      <code>
+npm run start DELETE products/7
+      </code>
+    </div>
+
+    <h2>🛠 Tecnologías Utilizadas</h2>
+
+    <div class="card">
+      <ul>
+        <li>Node.js</li>
+        <li>JavaScript ESModules</li>
+        <li>Fetch API</li>
+        <li>FakeStore API</li>
+        <li>process.argv</li>
+      </ul>
+    </div>
+
+    <h2>🚀 Funcionalidades Implementadas</h2>
+
+    <div class="card">
+      <ul>
+        <li>GET - Obtener todos los productos</li>
+        <li>GET - Obtener producto por ID</li>
+        <li>POST - Crear producto dinámicamente</li>
+        <li>DELETE - Eliminar producto</li>
+        <li>Validaciones básicas de datos</li>
+        <li>Manejo de errores con catch()</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      Desarrollado para la pre-entrega del curso Backend con Node.js
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
