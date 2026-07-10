@@ -1,92 +1,28 @@
-const [,, method, endpoint, ...args] = process.argv;
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import bodyParser from "body-parser";
 
-if (!endpoint) {
-  console.log("Debes enviar un endpoint");
-  process.exit();
-}
+import "./src/config/firebase.config.js";
+import productsRoutes from "./src/routes/products.routes.js";
+import authRoutes from "./src/routes/auth.routes.js";
+import {
+  notFoundMiddleware,
+  errorHandlerMiddleware,
+} from "./src/middlewares/error.middleware.js";
 
-const [recurso, id] = endpoint.split("/");
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-const url = id
-  ? `https://fakestoreapi.com/${recurso}/${id}`
-  : `https://fakestoreapi.com/${recurso}`;
+app.use(cors());
+app.use(bodyParser.json());
 
-if (method === "GET") {
+app.use("/api/products", productsRoutes);
+app.use("/auth", authRoutes);
 
-  fetch(url)
-    .then(res => res.json())
-    .then(data => console.log(data))
-    .catch(err => console.log(err));
+app.use(notFoundMiddleware);
+app.use(errorHandlerMiddleware);
 
-}
-
-else if (method === "POST") {
-
-  const [title, price, category] = args;
-
-  if (!title || !price || !category) {
-  console.log("Faltan datos");
-  process.exit();
-}
-
-  const productPost = {
-    title,
-    price: Number(price),
-    category
-  };
-
-  console.log("creando....");
-
-  fetch(`https://fakestoreapi.com/${recurso}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(productPost)
-  })
-    .then(response => response.json())
-    .then(data => console.log(data))
-    .catch(error => console.log(error));
-
-}
-
-else if (method === "PUT") {
-
-  const [title, price, category] = args;
-
-  if (!title || !price || !category) {
-  console.log("Faltan datos");
-  process.exit();
-}
-
-  const productUpdated = {
-    title,
-    price: Number(price),
-    category
-  };
-
-  fetch(url, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(productUpdated)
-  })
-    .then(res => res.json())
-    .then(data => console.log(data))
-    .catch(err => console.log(err));
-}
-
-else if (method === "DELETE") {
-
-  fetch(url, {
-    method: 'DELETE'
-  })
-    .then(res => {
-      console.log("Status:", res.status);
-      return res.text();
-    })
-    .then(data => console.log(data))
-    .catch(err => console.log(err));
-
-}
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+});

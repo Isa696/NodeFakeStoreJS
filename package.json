@@ -1,5 +1,5 @@
 {
-  "name": "clase-5",
+  "name": "proyecto-final-api-productos",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -8,5 +8,13 @@
   "author": "Isaias Romero",
   "license": "MIT",
   "type": "module",
-  "description": ""
+  "description": "API REST para gestión de productos con Firebase y autenticación JWT",
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "firebase": "^12.16.0",
+    "jsonwebtoken": "^9.0.3"
+  }
 }
